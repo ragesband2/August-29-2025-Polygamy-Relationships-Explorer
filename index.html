@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Relationships Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .relationship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .relationship-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .relationship-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.5s ease;
+        }
+
+        /* Hue/Saturation Animation */
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg) saturate(100%); }
+            33% { filter: hue-rotate(120deg) saturate(130%); }
+            66% { filter: hue-rotate(240deg) saturate(160%); }
+            100% { filter: hue-rotate(360deg) saturate(100%); }
+        }
+
+        .animate-hue {
+            animation: hueShift 6s infinite linear;
+        }
+
+        /* Glow Effect Animation */
+        @keyframes glowPulse {
+            0%, 100% { 
+                box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            }
+            50% { 
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 
+                           0 0 50px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        .glow-animation {
+            animation: glowPulse 2s infinite ease-in-out;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #34495e;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .voice-indicator {
+            display: inline-flex;
+            align-items: center;
+            background: #3498db;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .voice-icon {
+            margin-right: 5px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .relationship-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Polygamy Relationships Explorer</h1>
+        
+        <div class="relationship-grid">
+            <!-- Polygamy Card -->
+            <div class="relationship-card" data-text="Polygamy refers to the practice of having multiple spouses simultaneously. This includes polygyny (one husband with multiple wives) and polyandry (one wife with multiple husbands). While legally prohibited in most Western nations, it remains culturally accepted in certain regions worldwide.">
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/polygamy123/400/220.jpg" alt="Polygamy" class="animate-hue glow-animation">
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Polygamy</h2>
+                    <p class="card-description">Explore the cultural and legal aspects of multiple partnerships.</p>
+                    <span class="voice-indicator"><span class="voice-icon">🎤</span> Click to hear AI explanation</span>
+                </div>
+            </div>
+
+            <!-- Concubinage vs Move On Card -->
+            <div class="relationship-card" data-text="Concubinage historically referred to secondary wives without full marital rights, while 'move on' represents healthy transitions from toxic relationships. Modern perspectives emphasize consensual arrangements versus harmful patterns, highlighting the importance of mutual respect and personal growth in relationship dynamics.">
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/relationships456/400/220.jpg" alt="Relationship Dynamics" class="animate-hue glow-animation">
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Concubinage vs Move On</h2>
+                    <p class="card-description">Distinguish between traditional practices and healthy relationship evolution.</p>
+                    <span class="voice-indicator"><span class="voice-icon">🎤</span> Click to hear AI explanation</span>
+                </div>
+            </div>
+
+            <!-- Adultery Card -->
+            <div class="relationship-card" data-text="Adultery involves secret romantic or sexual involvement outside a committed relationship. It breaches trust and carries significant emotional, social, and sometimes legal consequences. Understanding its impact helps distinguish between intentional harm and situational mistakes in relationship contexts.">
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/adultery789/400/220.jpg" alt="Relationship Challenges" class="animate-hue glow-animation">
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Adultery</h2>
+                    <p class="card-description">Understand the complexities and consequences of infidelity.</p>
+                    <span class="voice-indicator"><span class="voice-icon">🎤</span> Click to hear AI explanation</span>
+                </div>
+            </div>
+
+            <!-- Monogamy Card -->
+            <div class="relationship-card" data-text="Monogamy is the practice of having exclusively one romantic partner at a time. As the dominant relationship model in Western societies, it emphasizes commitment, fidelity, and deep emotional connection. Research shows successful monogamous relationships require ongoing communication, trust-building, and shared values.">
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/monogamy101/400/220.jpg" alt="Monogamous Relationship" class="animate-hue glow-animation">
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Monogamy</h2>
+                    <p class="card-description">Discover the foundations of exclusive partnership models.</p>
+                    <span class="voice-indicator"><span class="voice-icon">🎤</span> Click to hear AI explanation</span>
+                </div>
+            </div>
+
+            <!-- Bigamy Card -->
+            <div class="relationship-card" data-text="Bigamy occurs when someone marries a second person while still legally married to the first. Unlike polygamy (which may be culturally sanctioned), bigamy is universally illegal and constitutes fraud. Legal systems worldwide treat it as deceptive conduct that undermines marriage institutions and violates spousal rights.">
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/bigamy202/400/220.jpg" alt="Legal Boundaries" class="animate-hue glow-animation">
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Bigamy</h2>
+                    <p class="card-description">Examine the legal distinctions and ethical considerations.</p>
+                    <span class="voice-indicator"><span class="voice-icon">🎤</span> Click to hear AI explanation</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        // Function to speak text with AI voice
+        function speakText(text) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            // Create utterance with natural prosody
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Configure voice parameters for natural sound
+            utterance.rate = 0.9;      // Slightly slower for clarity
+            utterance.pitch = 1.1;     // Natural pitch variation
+            utterance.volume = 0.9;    // Comfortable listening volume
+            
+            // Find a suitable voice (prioritize natural-sounding ones)
+            const voices = synth.getVoices();
+            const naturalVoice = voices.find(voice => 
+                voice.name.includes('Natural') || 
+                voice.name.includes('English') ||
+                voice.name.includes('US') || 
+                voice.name.includes('UK')
+            ) || voices[0];
+            
+            utterance.voice = naturalVoice;
+            
+            // Speak the text
+            synth.speak(utterance);
+        }
+
+        // Add click event listeners to all cards
+        document.querySelectorAll('.relationship-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const textToSpeak = card.getAttribute('data-text');
+                if (textToSpeak) {
+                    speakText(textToSpeak);
+                    
+                    // Visual feedback for interaction
+                    card.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        card.style.transform = '';
+                    }, 150);
+                }
+            });
+        });
+
+        // Handle voice availability
+        if ('speechSynthesis' in window) {
+            console.log('AI Voice functionality enabled');
+        } else {
+            alert('Your browser doesn\'t support AI voice features. Please try Chrome or Firefox.');
+        }
+
+        // Preload voices for smoother experience
+        window.addEventListener('load', () => {
+            if (synth.getVoices().length === 0) {
+                synth.onvoiceschanged = () => {
+                    console.log('Voices loaded:', synth.getVoices());
+                };
+            }
+        });
+    </script>
+</body>
+</html>
